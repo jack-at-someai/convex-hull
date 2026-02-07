@@ -1,2 +1,331 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-.startLocation{position:absolute;top:20px;left:650px;}
+body {
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0d1117;
+  color: #e2e8f0;
+}
+
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ===== Control Panel ===== */
+#panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 240px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 100;
+  user-select: none;
+}
+
+#panel h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+}
+
+.section {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+.section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.section h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+/* ===== Buttons ===== */
+.btn-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+button {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex: 1;
+}
+
+button:hover {
+  background: #334155;
+  border-color: #475569;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-brute {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  margin-bottom: 6px;
+}
+
+.btn-brute:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.btn-quick {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+  margin-bottom: 6px;
+}
+
+.btn-quick:hover {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+.btn-clear {
+  background: rgba(100, 116, 139, 0.15);
+  border-color: rgba(100, 116, 139, 0.4);
+  color: #cbd5e1;
+}
+
+.btn-clear:hover {
+  background: rgba(100, 116, 139, 0.3);
+}
+
+/* ===== Checkbox & Slider ===== */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: #3b82f6;
+  width: 15px;
+  height: 15px;
+}
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.speed-control input[type="range"] {
+  flex: 1;
+  accent-color: #3b82f6;
+  height: 4px;
+}
+
+/* ===== Info Section ===== */
+.info-row {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  min-height: 16px;
+}
+
+.info-row:empty {
+  display: none;
+}
+
+#pointCount {
+  color: #06b6d4;
+  font-weight: 600;
+}
+
+.timer-bf:not(:empty) {
+  color: #fca5a5;
+}
+
+.timer-qh:not(:empty) {
+  color: #93c5fd;
+}
+
+#status:not(:empty) {
+  color: #fbbf24;
+  font-weight: 500;
+}
+
+/* ===== Complexity Legend ===== */
+#legend {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 220px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 12px;
+  padding: 16px 18px;
+  z-index: 100;
+  user-select: none;
+}
+
+#legend h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+}
+
+.legend-row:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.swatch-red {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+
+.swatch-blue {
+  background: #3b82f6;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.5);
+}
+
+.legend-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.legend-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.legend-complexity {
+  font-size: 12px;
+  color: #94a3b8;
+  font-family: "Consolas", "Monaco", monospace;
+  margin-bottom: 3px;
+}
+
+.legend-detail {
+  font-size: 11px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-detail.active-bf {
+  color: #fca5a5;
+}
+
+.legend-detail.active-qh {
+  color: #93c5fd;
+}
+
+.legend-n {
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(51, 65, 85, 0.4);
+  font-family: "Consolas", "Monaco", monospace;
+}
+
+.legend-n:empty {
+  display: none;
+}
+
+/* ===== Step Controls ===== */
+#step-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 10px;
+  padding: 10px 20px;
+  z-index: 100;
+}
+
+#step-controls.visible {
+  display: flex;
+}
+
+#step-controls button {
+  flex: none;
+  padding: 6px 14px;
+  min-width: auto;
+}
+
+#stepLabel {
+  font-size: 13px;
+  color: #94a3b8;
+  min-width: 100px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#playBtn {
+  min-width: 60px;
+}

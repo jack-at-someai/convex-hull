@@ -1,41 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <title>Convex Hull</title>
-    <link rel="stylesheet" href="css/main.css"/>
-    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css"/>
-    <script   src="https://code.jquery.com/jquery-2.2.3.min.js"   integrity="sha256-a23g1Nt4dtEYOj7bR+vTu7+T8VP13humZFBJNIYoEJo="   crossorigin="anonymous"></script>
-    <script type= "text/javascript" src = "js/convexHull.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <meta charset="utf-8" />
+    <title>3D Convex Hull Visualizer</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   </head>
-  <body onload = "readFile();">
-    <canvas id="gamescreen">You're browser does not support HTML5.</canvas>
+  <body>
+    <div id="canvas-container"></div>
 
+    <!-- Control Panel -->
+    <div id="panel">
+      <h2>3D Convex Hull</h2>
 
-<div class="startLocation">
-  <button onclick="bruteForce();" class="btn btn-primary">Brute Force</button>
-  <button onclick="quickHull();" class="btn btn-primary">Quick Hull</button>
-  <button onclick="clearPoints();" class="btn btn-primary">Clear</button>
-  <br><br><label>Time for Brute Force:</label><div id = "timerBf"></div><br><br>
-  <br><br><label>Time for QuickHull:</label><div id = "timerQuick"></div><br><br>
-</div>
+      <div class="section">
+        <h3>Generate Points</h3>
+        <div class="btn-row">
+          <button onclick="app.addRandom(20)">+20 Random</button>
+          <button onclick="app.addRandom(50)">+50 Random</button>
+        </div>
+        <div class="btn-row">
+          <button onclick="app.addOnSphere(30)">Sphere 30</button>
+          <button onclick="app.addGaussian(50)">Gaussian 50</button>
+        </div>
+      </div>
 
+      <div class="section">
+        <h3>Algorithms</h3>
+        <button class="btn-brute" onclick="app.runBruteForce()">
+          Brute Force
+        </button>
+        <button class="btn-quick" onclick="app.runQuickHull()">
+          Quick Hull
+        </button>
+        <button class="btn-clear" onclick="app.clearAll()">Clear All</button>
+      </div>
+
+      <div class="section">
+        <h3>Animation</h3>
+        <label class="checkbox-label">
+          <input type="checkbox" id="animateCheck" checked />
+          Animate Steps
+        </label>
+        <div class="speed-control">
+          <label>Speed:</label>
+          <input type="range" id="speedSlider" min="1" max="20" value="8" />
+        </div>
+      </div>
+
+      <div class="section" id="info">
+        <div class="info-row">
+          Points: <span id="pointCount">0</span>
+        </div>
+        <div class="info-row" id="status"></div>
+        <div class="info-row timer-bf" id="timerBf"></div>
+        <div class="info-row timer-qh" id="timerQuick"></div>
+      </div>
+    </div>
+
+    <!-- Complexity Legend (top-right) -->
+    <div id="legend">
+      <h3>Algorithm Comparison</h3>
+      <div class="legend-row" id="legend-bf">
+        <div class="legend-swatch swatch-red"></div>
+        <div class="legend-info">
+          <div class="legend-name">Brute Force</div>
+          <div class="legend-complexity">O(n<sup>4</sup>)</div>
+          <div class="legend-detail" id="legend-bf-detail">--</div>
+        </div>
+      </div>
+      <div class="legend-row" id="legend-qh">
+        <div class="legend-swatch swatch-blue"></div>
+        <div class="legend-info">
+          <div class="legend-name">QuickHull</div>
+          <div class="legend-complexity">O(n log n)</div>
+          <div class="legend-detail" id="legend-qh-detail">--</div>
+        </div>
+      </div>
+      <div class="legend-n" id="legend-n"></div>
+    </div>
+
+    <!-- Step Controls (shown during animation) -->
+    <div id="step-controls">
+      <button onclick="app.stepPrev()">&larr; Prev</button>
+      <span id="stepLabel">Step 0 / 0</span>
+      <button onclick="app.stepNext()">Next &rarr;</button>
+      <button id="playBtn" onclick="app.stepPlayPause()">Play</button>
+    </div>
+
+    <script src="js/convexHull.js"></script>
   </body>
-<footer>
-  <label for = "inputFile">Please Choose A File To Use:</label>
-  <input id = "inputFile" type = "file" onchange="loadFile('#content_area');" class="btn btn-primary"></input>
-
-
-  <label> Points connected in Brute Force Algorithm: </label><div id="bruteForce"><b></b>
-  </div><br><br>
-  <label> Points connected in quickHull Algorithm: </label><div id="quickHull"><b></b>
-  </div><br><br>
-  <label>Number Of Points: </label><div id = "output"><b></b></div><br><br>
-  <div id = "split"><b></b></div><br><br>
-  <div id = "convexHull"><b></b></div>
-
-</footer>
-
-
 </html>
